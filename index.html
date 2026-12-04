@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для моего Котика ❤️</title>
+<style>
+:root {
+  --green:#183d32;
+  --green2:#285344;
+  --cream:#fff8e9;
+  --gold:#d8b66b;
+  --red:#873e48;
+  --ink:#28352e;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:Georgia,serif;
+  background:
+    radial-gradient(circle at 15% 10%,#ffffff25 0 2px,transparent 3px),
+    linear-gradient(145deg,#102d27,#245342 60%,#102d27);
+  background-size:34px 34px,auto;
+}
+.snow {
+  position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;
+}
+.flake {
+  position:absolute; top:-30px; color:#fff; opacity:.7;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(360deg); }
+}
+main {
+  position:relative; z-index:1;
+  width:min(920px,94%); margin:28px auto;
+  padding:clamp(20px,5vw,46px);
+  background:var(--cream);
+  border:2px solid var(--gold);
+  border-radius:24px;
+  box-shadow:0 18px 55px #0005;
+}
+.topline {
+  text-align:center; color:var(--red);
+  letter-spacing:3px; font-size:12px; text-transform:uppercase;
+}
+h1 {
+  text-align:center; color:var(--green);
+  font-size:clamp(30px,7vw,48px); margin:14px 0 8px;
+}
+.subtitle {
+  text-align:center; line-height:1.6;
+  max-width:620px; margin:0 auto 24px;
+}
+.decor { text-align:center; font-size:27px; margin:15px 0; }
+.intro {
+  background:#f4ead5; padding:17px 20px;
+  border-radius:16px; line-height:1.65;
+  border-left:4px solid var(--gold);
+}
+h2 {
+  color:var(--green); text-align:center;
+  font-size:25px; margin:30px 0 8px;
+}
+.small {
+  text-align:center; color:#65756b; font-size:14px;
+  line-height:1.5; margin-bottom:22px;
+}
+.word {
+  padding:15px; margin:13px 0;
+  background:#fffdf7; border:1px solid #e7dcc5;
+  border-radius:15px; transition:.2s;
+}
+.word.correct {
+  border-color:#6b9b75; background:#edf6eb;
+}
+.word.wrong { border-color:#c77a7a; }
+.cluehead {
+  display:flex; gap:9px; align-items:flex-start;
+  line-height:1.45; margin-bottom:11px;
+}
+.num {
+  flex:0 0 28px; height:28px; display:grid;
+  place-items:center; border-radius:50%;
+  background:var(--green); color:white; font-size:14px;
+}
+.clue { font-size:15px; }
+.cells {
+  display:flex; flex-wrap:wrap; gap:5px;
+  padding-left:37px;
+}
+.cells input {
+  width:clamp(27px,7vw,39px);
+  height:clamp(34px,9vw,44px);
+  border:1.5px solid #c9b98f; border-radius:7px;
+  background:#fff; text-align:center;
+  font: bold 19px Georgia,serif; color:var(--green);
+  text-transform:uppercase; padding:0;
+}
+.cells input:focus {
+  outline:2px solid var(--gold); border-color:var(--gold);
+}
+.word.correct input {
+  border-color:#7ba681; background:#f5fff3;
+}
+.hint {
+  margin:9px 0 0 37px; color:var(--red);
+  background:none; border:0; padding:3px;
+  font:italic 13px Georgia,serif; text-decoration:underline;
+}
+.hinttext {
+  margin:8px 0 0 37px; font-size:13px;
+  color:#75613e; min-height:16px;
+}
+.actions {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:10px; margin:27px 0 12px;
+}
+button.action {
+  border:0; border-radius:30px; padding:13px 22px;
+  background:var(--green); color:white;
+  font:16px Georgia,serif; cursor:pointer;
+}
+button.secondary { background:var(--red); }
+button.action:active { transform:scale(.98); }
+#status {
+  text-align:center; min-height:26px;
+  color:var(--green); font-weight:bold; line-height:1.5;
+}
+#letter {
+  display:none; margin-top:30px; padding:24px;
+  border-radius:18px; border:1px solid var(--gold);
+  background:linear-gradient(135deg,#fff8e9,#f2e5ca);
+  line-height:1.8; animation:appear .8s ease;
+}
+#letter h2 { margin-top:0; }
+@keyframes appear {
+  from {opacity:0; transform:translateY(12px);}
+  to {opacity:1; transform:translateY(0);}
+}
+.signature { text-align:right; color:var(--red); font-style:italic; }
+footer {
+  text-align:center; color:#7b806f;
+  font-size:13px; margin-top:30px;
+}
+@media(max-width:430px) {
+  main { margin:12px auto; padding:18px 13px; }
+  .word { padding:12px 9px; }
+  .cells { gap:4px; padding-left:32px; }
+  .cells input { width:27px; height:35px; font-size:16px; }
+  .hint,.hinttext { margin-left:32px; }
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+  <div class="topline">✦ Новый год · Наша история · 2027 ✦</div>
+  <h1>Для моего Котика 🐱</h1>
+  <div class="decor">🎄 ✨ 🐭 ✨ 🎄</div>
+  <p class="subtitle">
+    Один маленький сюрприз от твоей Мышки.
+    Здесь спрятаны наши воспоминания, смешные моменты
+    и маленькие секреты, которые знаем только мы.
+  </p>
+  <div class="intro">
+    <strong>Мой любимый Котик!</strong><br>
+    Я приготовила для тебя кое-что особенное.
+    Вспомни наши поездки, разговоры и приключения.
+    Ответы вписывай по одной букве в клеточку.
+    Если что-то забудется — у тебя есть подсказки.
+    Ну что, проверим, насколько хорошо ты помнишь нашу историю? ❤️
+  </div>
+
+  <h2>Наш маленький кроссворд</h2>
+  <p class="small">
+    Вводи ответы заглавными буквами. Пробелы не нужны.
+    Нажимай на клеточку, чтобы вписать букву.
+  </p>
+
+  <section id="puzzle"></section>
+
+  <div class="actions">
+    <button class="action" onclick="checkAnswers()">Проверить ответы ✨</button>
+    <button class="action secondary" onclick="clearAll()">Начать заново</button>
+  </div>
+  <div id="status" aria-live="polite"></div>
+
+  <section id="letter">
+    <div class="decor">🎁 ❤️ 🎄</div>
+    <h2>Ты справился, мой Котик!</h2>
+    <p>Мой любимый Котик!</p>
+    <p>
+      Я очень жду нашей встречи и считаю дни до того момента,
+      когда смогу тебя обнять. Я знаю, сколько тебе приходится
+      преодолевать, и хочу, чтобы ты помнил: для меня ты
+      невероятно сильный человек. Я горжусь тобой — твоей
+      смелостью, стойкостью и большим сердцем.
+    </p>
+    <p>
+      Но рядом со мной тебе не нужно всё время быть сильным.
+      Здесь ты можешь просто быть моим любимым Котиком,
+      которого очень-очень ждут и любят.
+    </p>
+    <p>
+      Спасибо тебе за нашу историю — за каждую встречу,
+      поездку, смешную мелочь и воспоминание. Пусть в новом
+      году у нас будет больше спокойных дней рядом, объятий,
+      путешествий и счастливых моментов. Я мечтаю создавать
+      с тобой ещё тысячу историй.
+    </p>
+    <p>Я очень тебя люблю. С Новым годом, мой Лапкин!</p>
+    <p class="signature">Твоя Мышка 🐭❤️</p>
+  </section>
+
+  <footer>Сделано с любовью. Только для одного Котика ❤️</footer>
+</main>
+
+<script>
+const words = [
+  ["КОМАРИК","Как дядя Серёжа назвал меня, когда впервые увидел?"],
+  ["СТАЛКЕР","Что было написано за мной на фотографии в Домбае с бордовой шапкой?"],
+  ["ЛЕМУР","Какое необычное животное мы гладили в Домбае?"],
+  ["ШАРИК","Что было у меня в руках, когда я встретила тебя с поезда в сентябре?"],
+  ["ЛОВЛЮ","Какую песню мы заслушали «до дыр», пока ехали в машине в Туле?"],
+  ["СУЛЬФАТ","Какой вид Нарзана, который пах «тухлыми яйцами», мы пили?"],
+  ["РАСЦВЕТ","Как называлась наша команда в музыкальном лото в Курске?"],
+  ["МАГАДАН","Как назывался ресторан, в котором мы отмечали свадьбу?"],
+  ["ВОДЯНОВА","Какая фамилия была у директора ЗАГСа?"],
+  ["КРАСАВИЦА","Какое было первое слово в твоём сообщении в нашей переписке 28 июня 2022 года?"],
+  ["ЛАПКИН","Твоё милое прозвище, которое я сама придумала и которое мне очень нравится?"],
+  ["ОМУТ","Как называлась песня, которую ты дал мне послушать в наушниках на нашей первой прогулке?"],
+  ["МАРКУС","Как звали кота Дины, которого мы приходили кормить на Первомайское шоссе?"],
+  ["СОРТАВАЛА","В какой город мы отправились в свадебное путешествие?"],
+  ["ГАДЫ","Как ты называешь морепродукты во множественном числе?"],
+  ["ПОКЕ","На какое блюдо я тебя подсадила и которое мы вместе очень любим?"],
+  ["ПАВЛОВКА","Как называлась речка, рядом с которой ты любил бегать и заниматься спортом?"],
+  ["ИМПЕРАТРИЦА","Как назывались первые духи, которые ты мне подарил?"],
+  ["ГОРОДОК","Как называлась улица в самой первой квартире, где мы проводили курсантские годы? (Второе слово)"],
+  ["СНОУБОРД","Благодаря мне ты впервые встал на это?"]
+];
+
+const puzzle = document.getElementById("puzzle");
+
+words.forEach((item, index) => {
+  const [answer, clue] = item;
+  const card = document.createElement("div");
+  card.className = "word";
+  card.dataset.index = index;
+
+  const head = document.createElement("div");
+  head.className = "cluehead";
+  head.innerHTML = `<span class="num">${index+1}</span><span class="clue">${clue}</span>`;
+
+  const cells = document.createElement("div");
+  cells.className = "cells";
+
+  for (let i=0; i<answer.length; i++) {
+    const input = document.createElement("input");
+    input.maxLength = 1;
+    input.autocomplete = "off";
+    input.autocapitalize = "characters";
+    input.setAttribute("aria-label", `Вопрос ${index+1}, буква ${i+1}`);
+    input.dataset.position = i;
+
+    input.addEventListener("input", () => {
+      input.value = input.value.toLocaleUpperCase("ru-RU").replace(/[^А-ЯЁ]/g,"").slice(-1);
+      if (input.value && input.nextElementSibling) input.nextElementSibling.focus();
+      card.classList.remove("correct","wrong");
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !input.value && input.previousElementSibling) {
+        input.previousElementSibling.focus();
+      }
+      if (e.key === "ArrowRight" && input.nextElementSibling) input.nextElementSibling.focus();
+      if (e.key === "ArrowLeft" && input.previousElementSibling) input.previousElementSibling.focus();
+    });
+
+    cells.appendChild(input);
+  }
+
+  const hint = document.createElement("button");
+  hint.className = "hint";
+  hint.type = "button";
+  hint.textContent = "Подсказка";
+  const hintText = document.createElement("div");
+  hintText.className = "hinttext";
+  hint.addEventListener("click", () => {
+    hintText.textContent = `Первая буква: ${answer[0]} · Букв в ответе: ${answer.length}`;
+  });
+
+  card.append(head,cells,hint,hintText);
+  puzzle.appendChild(card);
+});
+
+function checkAnswers() {
+  let count = 0;
+  document.querySelectorAll(".word").forEach((card,index) => {
+    const answer = words[index][0];
+    const inputs = [...card.querySelectorAll("input")];
+    const value = inputs.map(x => x.value).join("");
+    const correct = value === answer;
+    card.classList.toggle("correct",correct);
+    card.classList.toggle("wrong",!correct);
+    if (correct) count++;
+  });
+
+  const status = document.getElementById("status");
+  status.textContent = `Правильных ответов: ${count} из ${words.length}.`;
+
+  if (count === words.length) {
+    status.textContent = "Ура! Ты вспомнил нашу историю! ❤️";
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("letter").scrollIntoView({behavior:"smooth"});
+  } else {
+    document.getElementById("letter").style.display = "none";
+    status.textContent += " Попробуй ещё раз, у тебя получится!";
+  }
+}
+
+function clearAll() {
+  document.querySelectorAll(".word").forEach(card => {
+    card.querySelectorAll("input").forEach(input => input.value = "");
+    card.querySelector(".hinttext").textContent = "";
+    card.classList.remove("correct","wrong");
+  });
+  document.getElementById("status").textContent = "";
+  document.getElementById("letter").style.display = "none";
+}
+
+const snow = document.getElementById("snow");
+for(let i=0;i<32;i++){
+  const flake=document.createElement("span");
+  flake.className="flake";
+  flake.textContent=["❄","❅","✧","·"][i%4];
+  flake.style.left=Math.random()*100+"%";
+  flake.style.fontSize=(10+Math.random()*17)+"px";
+  flake.style.animationDuration=(8+Math.random()*13)+"s";
+  flake.style.animationDelay=(-Math.random()*18)+"s";
+  snow.appendChild(flake);
+}
+</script>
+</body>
+</html>
